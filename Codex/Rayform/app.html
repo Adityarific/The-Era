@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="theme-color" content="#0a111a"><link rel="icon" href="ray.svg"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data: blob:; object-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rayform • Interactive X-ray viewer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e141a;color:#eef5f8;font:14px system-ui,sans-serif;--line:#273039;--mint:#68e6cb;--grey:#97a7b6}
+header,footer,.row,button,a,.group,nav{display:flex;align-items:center}header,footer,.row{justify-content:space-between}
+header{height:72px;padding:0 26px;border-bottom:1px solid var(--line)}strong{font-size:21px;letter-spacing:-.8px}header .row{gap:13px}header span{border-left:1px solid #394450;padding-left:18px;margin-left:6px;color:#afbeca}
+button,a{background:none;color:inherit;border:1px solid var(--line);border-radius:8px;font:600 13px system-ui;justify-content:center;gap:8px;padding:10px 13px;cursor:pointer;text-decoration:none}
+button:hover,a:hover{background:#22343d;color:white}button:focus-visible,canvas:focus-visible{outline:2px solid var(--mint)}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#export{background:var(--mint);color:#07271f;border-color:transparent}#export:hover{background:#a3f7e6}
+main{display:grid;grid-template-columns:216px 1fr 282px;height:calc(100dvh - 114px);min-height:630px}
+aside{padding:25px 19px;border-right:1px solid var(--line)}aside:last-child{border-left:1px solid var(--line);border-right:none;padding:25px 22px}
+h2,.meta{font:600 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.55px;color:var(--grey);margin:0}
+#regions{display:grid;gap:7px;margin-top:20px}#regions button{height:clamp(74px,10.8vh,106px);justify-content:flex-start;padding:5px 9px;gap:13px;border-color:transparent;color:#bdc9d3;font-size:14px}
+#regions canvas{width:50px;height:60px}#regions button.on{background:#132d2d;border-color:#367468;color:var(--mint)}#regions .on canvas{filter:sepia(1) saturate(2) hue-rotate(108deg)}
+section{position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#102131,#050c13 76%)}
+section:before{content:'';position:absolute;inset:0;background:linear-gradient(#7799bd0a 1px,transparent 1px),linear-gradient(90deg,#7799bd0a 1px,transparent 1px);background-size:44px 44px;background-position:center}
+#screen{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#screen:active{cursor:grabbing}
+.title,.angle,.help{position:absolute;pointer-events:none;left:25px;top:23px}
+h1{font-size:22px;font-weight:550;letter-spacing:-.6px;margin:0 0 7px}.meta{font-size:10px;letter-spacing:1.3px;color:var(--mint)}
+.angle{right:24px;left:auto;color:#b2c4d4;font:12px monospace;text-align:right;line-height:1.8}
+.help{top:auto;bottom:87px;width:100%;left:0;text-align:center;font-size:12px;color:#9aabba}
+nav{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);gap:3px;border-radius:12px;border:1px solid #31404b;background:#131e27;padding:4px;box-shadow:0 8px 20px #0003}
+nav button{padding:10px;border:0}nav span{font:12px monospace;min-width:44px;text-align:center}i{height:20px;border-left:1px solid #364550;margin:0 4px}
+.group{background:#080e14;border:1px solid var(--line);border-radius:9px;padding:3px;gap:3px;margin-top:15px}.group button{flex:1;border:0;padding:10px 4px;color:#98aabb;font-size:13px}.group .on,nav .on{background:#263640;color:var(--mint)}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+label{display:block;margin-top:22px;font-size:13px}output{color:var(--mint);font:12px monospace}
+input{width:100%;margin:17px 0 6px;height:4px;display:block;appearance:none;border-radius:4px;cursor:pointer}
+input::-webkit-slider-thumb{appearance:none;background:var(--mint);border-radius:50%;width:14px;height:14px;box-shadow:0 0 0 3px #68e6cb19}
+#reset{width:100%;margin-top:24px;color:#c7d6df}small{color:var(--grey);line-height:1.6;display:block;margin-top:18px}
+footer{height:42px;border-top:1px solid var(--line);padding:0 25px;font-size:12px;color:var(--grey)}footer a{font-size:12px;padding:4px;border:0}footer span:before{content:'ⓘ';margin-right:8px}
+@media(max-width:1000px){main{grid-template-columns:150px 1fr 225px}aside,aside:last-child{padding:20px 12px}#regions button{gap:6px;padding:4px;font-size:13px}#regions canvas{width:42px;height:54px}}
+@media(max-width:760px){main{display:flex;flex-direction:column;height:auto}header{height:60px;padding:0 12px}header .row{gap:7px}header span,header a span,aside:first-child h2{display:none}header button,header a{padding:8px}strong{font-size:18px}#regions{display:flex;overflow:auto;margin:0;gap:4px}#regions button{flex-direction:column;height:76px;min-width:max(49px,calc((100% - 20px) / 6));gap:2px;font-size:12px}#regions canvas{width:38px;height:46px}aside{padding:6px}section{height:65dvh;min-height:460px}.title{left:14px;top:15px}.angle{right:12px;top:15px}.help{bottom:72px}nav{bottom:12px}aside:last-child{padding:20px}footer{padding:0 12px;font-size:10px}footer a{font-size:10px}}
+</style>
+<link rel="stylesheet" href="review.css"><link rel="stylesheet" href="web.css"><header><div class="row"><svg style="width:32px;height:32px;color:var(--mint)" viewBox="0 0 32 32"><path d="M3 11V4h7m12 0h7v7m0 10v7h-7M3 21v7h7M9 16l7-7 7 7-7 7zM6 16h20" stroke-width="2.5"/></svg><strong>Rayform</strong><span>3D X-ray simulator</span></div><div class="row"><button id="open">＋ Open X-ray</button><button id="export" title="Save reference PNG"><svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="4"/></svg>Save PNG</button></div></header>
+<main><aside><h2>Anatomy</h2><div id="regions"></div></aside>
+<section><canvas id="screen" tabindex="0" aria-label="3D anatomy, drag or use arrow keys to rotate"></canvas>
+<div class="title"><h1></h1><div class="meta"></div></div><div class="angle"></div>
+<div class="help">Drag to rotate &nbsp; · &nbsp; Use + or − to zoom</div>
+<nav><button id="less" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><span></span><button id="more" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><i></i><button id="spin" title="Auto rotate"><svg viewBox="0 0 24 24"><path d="M4 13a9 5 0 1 1 4 3m-4-7v5h5M12 3v18"/></svg></button><button id="home" title="Reset view"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 5v6h6"/></svg></button></nav></section>
+<aside><h2>Render mode</h2><div class="group" id="mode"><button>X-ray</button><button>Solid 3D</button></div>
+<hr><h2>Projection</h2><div class="group" id="view"><button>Front</button><button>Oblique</button><button>Side</button></div>
+<hr><h2>Image settings</h2><div id="settings"></div>
+<button id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 5v6h6"/></svg>Reset settings</button>
+<small id="note"></small></aside></main>
+<footer><span>Educational simulation only · No clinical use</span><a href="credits.txt" target="_blank">Model credits ↗</a></footer>
+<script src="anatomy.js"></script><script src="viewer.js"></script>
+<dialog id="review" aria-label="X-ray discussion">
+<div class="bar"><div class="word"><img src="ray.svg" alt="" width="34" height="34"><strong>Rayform</strong></div><div class="word"><a href="credits.txt" target="_blank">About</a><button id="closeReview">Anatomy atlas ↗</button></div></div>
+<div id="intro">
+<div id="welcome">
+<div class="meta">X-ray viewer</div>
+<h1>Explore your X-ray <br>in <em>3D.</em></h1>
+<p>Rotate a map of your image alongside the original. Brighter pixels appear higher on the map.</p>
+<div id="drop">
+<svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5"/></svg>
+<b>Drop an X-ray here</b>
+<small>JPEG, PNG or uncompressed DICOM · Up to 64 MB</small>
+<button id="choose">Choose image</button>
+</div>
+<input type="file" hidden id="file" accept=".dcm,.dicom,application/dicom,image/png,image/jpeg">
+<p role="alert" id="error"></p>
+<p class="privacy">Images stay in this tab. Use de-identified images only.</p>
+</div>
+<div class="showcase">
+<div class="bar"><span class="meta">Simulated example</span><select aria-label="Example anatomy" id="anatomy"></select></div>
+<canvas id="sample" aria-label="Sample skeletal projection. Drag to rotate."></canvas>
+<div class="bar"><small>Drag to rotate</small><button id="demo">Try this example →</button></div>
+</div>
+<div class="notice">For education only. The 3D map shows image brightness. It cannot recover anatomical depth or identify a medical condition.</div>
+</div>
+<div id="workbench" hidden>
+<div class="warning">Height represents pixel brightness. This map cannot show actual anatomical depth or diagnose a condition.</div>
+<div class="pair">
+<div class="panel"><div class="bar"><b>Opened X-ray</b><span id="format"></span></div>
+<canvas id="film" aria-label="Image, drag to pan or tap to mark"></canvas>
+<div class="tools"><button id="minus" aria-label="Zoom out image">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in image">+</button><button id="mark">Mark area</button><button id="invert">Invert</button></div>
+<div class="tools"><label>Brightness<input type="range" id="light" min="25" max="200" value="100"></label><label>Contrast<input type="range" id="contrast" min="25" max="200" value="100"></label></div>
+</div>
+<div class="panel">
+<div class="tools modes"><button id="mapMode" class="on">Image • 3D map</button><button id="boneMode">Generic skeleton</button></div>
+<div id="mapPanel"><canvas id="surface" aria-label="3D brightness map. Drag to tilt and rotate. Tap to locate a pixel on the original." tabindex="0"></canvas>
+<div class="tools"><button id="flat">Top</button><button id="tilt">Tilt</button><button id="auto">Rotate</button><button id="mapReset">Reset</button></div>
+<div class="tools"><label>Height<input id="height" type="range" min="0" max="100" value="54"></label><label>Zoom<input id="mapZoom" type="range" min="60" max="260" value="100"></label></div>
+<div id="reading"></div></div>
+<div id="bonePanel" hidden><div class="bar"><b>Generic 3D reference</b><select aria-label="Reference anatomy" id="part"></select></div>
+<canvas id="ref" aria-label="Generic reference model. Drag to rotate or tap a bone"></canvas>
+<div class="tools"><button id="front">Front</button><button id="side">Side</button><button id="deselect">Clear highlight</button></div>
+<div id="selected">Drag to rotate · Tap a bone to highlight it</div>
+</div></div></div>
+<div class="discussion"><div><b>Discussion notes</b><p>Tap the map or use Mark area to link the same point in both views. The optional generic skeleton is separate and has no alignment to this image.</p><button id="clearMark">Clear image mark</button></div>
+<label>Report excerpt, clinician’s explanation or question<textarea id="notes" maxlength="4000" autocomplete="off" spellcheck="false" placeholder="What does the report say about the marked area?"></textarea></label></div>
+<div id="terms"></div>
+<small>Closing clears this session. Use de-identified images and notes only. Ask a qualified clinician to interpret the original study.</small>
+</div>
+</dialog>
+<script src="dicom.js"></script><script src="surface.js"></script><script src="review.js"></script><script src="web.js"></script></html>
