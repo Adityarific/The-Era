@@ -25,6 +25,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-l
 .eyebrow{font:600 11px ui-monospace,monospace;letter-spacing:2.2px;text-transform:uppercase;color:var(--mint)}
 h1{font-size:clamp(44px,5.6vw,82px);line-height:1.01;letter-spacing:-.058em;font-weight:620;margin:20px 0 24px}
 h1 em,h2 em{font-style:normal;color:var(--mint)}
+.byline{margin:10px 0 0;font-size:14px;color:var(--grey)}.byline a{color:var(--text);text-decoration:none;border-bottom:1px solid #68e6cb66}.byline a:hover{color:var(--mint)}
 .lead{font-size:18px;color:#b8c7d4;max-width:520px;margin:0}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .stats{display:flex;gap:40px;margin:46px 0 0;padding-top:26px;border-top:1px solid var(--line);max-width:520px}

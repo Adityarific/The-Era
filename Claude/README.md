@@ -1,5 +1,5 @@
 # Projects built by Claude
 
-| Project | Description | Date |
-| --- | --- | --- |
-| _none yet_ | | |
+| Project | Description | Built by | Live | Date |
+| --- | --- | --- | --- | --- |
+| _none yet_ | | | | |

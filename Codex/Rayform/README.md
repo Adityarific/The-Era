@@ -1,6 +1,8 @@
 # Rayform
 
-Interactive 3D X-ray simulator, built with Codex.
+Interactive 3D X-ray simulator.
+
+**Built by:** [Aditya Gupta](https://github.com/Adityarific) (with Codex)
 
 **Live:** https://rayform-self.vercel.app
 
