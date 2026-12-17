@@ -1,0 +1,24 @@
+Rayform • Educational 3D X-ray simulator
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan.
+https://creativecommons.org/licenses/by-sa/2.1/jp/
+
+The mesh data and derived illustrations are shared under the same license.
+BodyParts3D 3.0 via https://github.com/organui/skeleton-3d/blob/HEAD/public/models/skeleton.glb
+Preparation history https://github.com/organui/skeleton-3d/blob/HEAD/docs/MODEL_PROVENANCE.md
+Rayform converts these meshes to compact integer coordinates and groups selected parts into six regions.
+
+Use the included index.html in a modern browser. No network connection is required after extraction.
+Drag or use the arrow keys to rotate, and use the mouse wheel or zoom buttons to adjust size.
+
+The X-ray view approximates parallel-ray attenuation using mesh thickness and an illustrative surface layer. It omits soft tissue, scatter, detector response, and clinical calibration. The model is simplified. Settings are relative visual controls. Do not use for diagnosis, measurement, or exposure planning.
+
+Image review prototype
+Open X-ray lets a viewer select a file locally and compare it with generic bone geometry. Select the matching region manually. There is no automatic registration, diagnosis or patient-specific reconstruction. The glossary matches words without interpreting context or negation. Use only de-identified examples. The app does not remove burned-in identifiers. Closing the review discards its in-app state. This is not secure erasure.
+
+Supports JPEG, PNG, and a subset of DICOM Part 10 images with uncompressed little-endian single-frame MONOCHROME1/2 pixels. Linear rescaling and the first window are used when available. Unsupported presentation settings, overlays and metadata may affect interpretation. No clinical, regulatory or hospital security validation has been performed.
+
+DICOM parsing uses dicom-parser 1.8.21, distributed under the license in dicom-license.txt.
+
+Image-derived 3D brightness map
+The opened image is sampled on a grid up to 300 pixels on its longer side. Display brightness sets the height of each grid point. The map reflects windowing, brightness, contrast and inversion. Markers link approximate image coordinates. Text, borders, noise, implants and overlapping structures can all make peaks. This is a visualization of projected intensities only. It does not estimate physical depth, tissue density, bone shape or disease.

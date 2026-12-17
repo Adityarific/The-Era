@@ -1,0 +1,24 @@
+#review{background:radial-gradient(ellipse at 75% 45%,#112833,transparent 57%),#091018}
+#review>.bar{height:78px}
+.word{display:flex;gap:14px;align-items:center}.word strong{font-size:24px}
+.word a{border:none;color:#b7c9d7}
+#intro:not([hidden]){display:grid;grid-template-columns: .9fr 1.1fr;column-gap:7vw;align-items:center;max-width:1170px;margin:clamp(26px,6vh,78px) auto 0}
+#intro h1{font-size:clamp(40px,4.8vw,74px);letter-spacing:-.062em;line-height:1.02;font-weight:610;margin:20px 0}
+#intro em{color:var(--mint);font-style:normal}
+#intro .meta{font-size:11px;letter-spacing:2px}
+#welcome>p:not(.privacy):not(#error){font-size:17px;line-height:1.55;max-width:440px}
+#drop{display:flex;align-items:center;flex-direction:column;background:#0d2026;border-color:#367a71;padding:24px 8px;margin-top:28px}
+#drop svg{width:26px;height:26px;color:var(--mint);margin-bottom:12px}
+#drop b{font-size:16px}
+#drop button{margin:19px 0 0;padding:12px 28px;font-size:14px}
+#drop button:hover{background:#91f4dd}
+#intro .privacy{color:#abbec8;text-align:center}
+.showcase{border-radius:20px;border:1px solid #2b414e;background:radial-gradient(ellipse,#1b3648,#08121c 73%);overflow:hidden;box-shadow:0 20px 70px #0003}
+.showcase .bar{padding:12px 18px;background:#101d27}
+.showcase .bar:first-child{border-bottom:1px solid #243946}
+.showcase .bar:last-child{border-top:1px solid #243946}
+#sample{cursor:grab;touch-action:none;width:100%;height:clamp(340px,51vh,570px);display:block;background-image:linear-gradient(#95c0db09 1px,transparent 1px),linear-gradient(90deg,#95c0db09 1px,transparent 1px);background-size:36px 36px}
+#sample:active{cursor:grabbing}#demo{color:var(--mint);border-color:#355454}
+#intro select{width:auto;margin:0}
+.notice{grid-column:1/-1;text-align:center;font-size:13px;color:#9eb1c2;line-height:1.6;margin-top:5vh}
+@media(max-width:800px){#intro:not([hidden]){grid-template-columns:1fr;max-width:530px;gap:20px}#review>.bar{height:64px}.word{gap:6px}.word strong{font-size:19px}.word a{padding:4px}.word button{font-size:12px;padding:8px}#intro h1 br{display:none}#intro h1 br:after{content:" "}#intro h1{font-size:38px}#intro .meta{font-size:10px}#sample{height:310px}.notice{margin:0}.showcase .bar{padding:10px}}
