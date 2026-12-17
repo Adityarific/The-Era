@@ -2,6 +2,8 @@
 
 Interactive 3D X-ray simulator, built with Codex.
 
+**Live:** https://rayform-self.vercel.app
+
 - Rotate a simulated skeleton in X-ray or solid 3D views (skull, chest, spine, pelvis, hand, foot).
 - Open your own X-ray (JPEG, PNG or uncompressed DICOM) and explore it as a 3D brightness map.
 - Runs fully in the browser with no network access; images never leave the tab.
